@@ -1,16 +1,112 @@
-# React + Vite
+# CourseScout 🧭
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CourseScout is a modern, tech-savvy course discovery platform designed to help developers find their next learning path. It features a hybrid search system combining instant local filtering with AI-powered semantic recommendations.
 
-Currently, two official plugins are available:
+![CourseScout Home](./screenshots/home.png)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Live Demo
 
-## React Compiler
+[View Live Demo](#) _(Add your Vercel URL here)_
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## ✨ Features
 
-## Expanding the ESLint configuration
+- **Hybrid Search System**:
+  - ⚡ **Instant Search**: Real-time filtering by name, category, and tags.
+  - 🧠 **AI Recommendations**: Powered by **Google Gemini AI**, understanding natural language queries (e.g., "courses for beginners in web dev").
+- **Smart Quote Widget**:
+  - Displays tech quotes, facts, and developer life lessons.
+  - 📸 **Dynamic Backgrounds**: Fetches relevant high-quality images using the **Unsplash API**.
+- **Modern UI/UX**:
+  - Dark "Cyberpunk" aesthetic with neon accents.
+  - Glassmorphism effects and smooth transitions.
+  - Fully responsive design for all devices.
+- **Detailed Course Views**: Comprehensive course information with routing.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🛠️ Tech Stack & APIs
+
+### Core Stack
+
+- **Framework**: [React](https://reactjs.org/) (Vite)
+- **Styling**: Vanilla CSS (Variables, Flexbox/Grid, Glassmorphism)
+- **Routing**: React Router DOM v6
+- **Icons**: React Icons (Feather, Heroicons, Bootstrap)
+
+### External APIs
+
+1.  **Google Gemini API**:
+    - Used for the "Ask AI" feature.
+    - Processes natural language to find semantically related courses.
+    - Model: `gemini-1.5-flash-latest` / `gemini-pro`.
+2.  **Unsplash API**:
+    - Used in the `QuoteWidget`.
+    - Fetches random landscape photos related to technology, coding, and motivation.
+
+## ⚙️ Setup Instructions
+
+Follow these steps to run the project locally.
+
+### 1. Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/nipun-io/marketing-mojito-assignment.git
+cd course-finder
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configuration
+
+Create a `.env` file in the root directory and add your API keys:
+
+```bash
+# .env
+
+# Google Gemini API Key (for AI Search)
+# Get it here: https://makersuite.google.com/app/apikey
+VITE_GEMINI_API_KEY=your_gemini_api_key_here
+
+# Unsplash Access Key (for Quote Widget images)
+# Get it here: https://unsplash.com/developers
+VITE_UNSPLASH_ACCESS_KEY=your_unsplash_access_key_here
+```
+
+### 5. Run the Application
+
+```bash
+npm run dev
+```
+
+The app will open at `http://localhost:5173`.
+
+## 🏗️ How It Was Built
+
+1.  **Component Architecture**:
+
+    - `App`: Main layout and state manager for global search.
+    - `Header`: Contains the hybrid search bar (Input + AI Button).
+    - `CourseList`: Displays grid of `CourseCard` components with lazy loading.
+    - `QuoteWidget`: Self-contained widget managing its own API states for quotes and images.
+    - `CourseDetails`: routed page for deep-diving into content.
+
+2.  **State Management**:
+
+    - `useState` & `useEffect` for local UI states and API data fetching.
+    - `useMemo` for efficient filtering of the course list.
+    - `useCallback` for optimizing search handlers.
+
+3.  **Performance Optimization**:
+    - **Lazy Loading**: Courses are rendered in batches to improve initial load time.
+    - **Debouncing/memoization**: Search filtering is optimized to prevent lag.
+
+---
+
+Built with ❤️ for the Marketing Mojito Assignment.
